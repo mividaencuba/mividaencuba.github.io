@@ -1,1 +1,61 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi Vida en Cuba</title></head><body style="font-family:sans-serif;background:#111;color:#fff;text-align:center;padding-top:20vh"><h1>Mi Vida en Cuba</h1><p>La versión web llega muy pronto.</p></body></html>
+<!doctype html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Mi Vida en Cuba</title>
+<meta name='description' content='Mi Vida en Cuba es un juego de simulación de vida solo para mayores de 18 años. Juega en el navegador o descarga la app para Android.'>
+<link rel='icon' type='image/png' href='juego/favicon.png'>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<nav><a href='index.html'>Mi Vida en Cuba</a><a href='privacy.html'>Política de privacidad</a><a href='terms.html'>Condiciones del servicio</a></nav>
+<main>
+<h1>Mi Vida en Cuba</h1>
+<p class='mut'>Juego de simulación de vida · Solo para mayores de 18 años</p>
+<p>Crea tu personaje, vive en una ciudad, trabaja, estudia, compra en tiendas, ten casa y negocios, haz amigos, chatea con otros jugadores y forma una familia.</p>
+<div class='actions'>
+<a class='btn' href='juego/'>Jugar en el navegador</a>
+<a class='btn alt' id='apk' href='https://github.com/mividaencuba/mividaencuba.github.io/releases/latest' hidden>Descargar para Android (APK)</a>
+</div>
+<p class='mut'>Entra con Google o con tu correo. Tu progreso se guarda en tu cuenta. Una cuenta se juega en un dispositivo a la vez.</p>
+<h2>Instalarlo como app</h2>
+<p id='install'>Abre el juego en el navegador y elige «Instalar app» o «Añadir a la pantalla de inicio» en el menú.</p>
+<h2>Solo para mayores de edad</h2>
+<p>El juego es solo para personas de 18 años o más. El dinero del juego es ficticio: no tiene valor real y no se puede cambiar por dinero.</p>
+<h2>Documentos</h2>
+<ul>
+<li><a href='privacy.html'>Política de privacidad</a></li>
+<li><a href='terms.html'>Condiciones del servicio</a></li>
+</ul>
+<h2>Contacto</h2>
+<p>Para dudas, reportes o pedir que borremos tu cuenta, escribe a <a href='mailto:jilbertico9@gmail.com'>jilbertico9@gmail.com</a>.</p>
+</main>
+<script>
+(function () {
+  var apk = document.getElementById('apk');
+  var tip = document.getElementById('install');
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    tip.textContent = 'En iPhone o iPad: abre el juego en Safari, toca Compartir y elige «Añadir a pantalla de inicio».';
+  } else if (/Android/i.test(ua)) {
+    tip.textContent = 'En Android: abre el juego en Chrome, toca el menú ⋮ y elige «Instalar app». También puedes descargar el APK con el botón de arriba.';
+  }
+  fetch('https://api.github.com/repos/mividaencuba/mividaencuba.github.io/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      for (var i = 0; i < rel.assets.length; i++) {
+        var name = rel.assets[i].name || '';
+        if (name.slice(-4).toLowerCase() === '.apk') {
+          apk.href = rel.assets[i].browser_download_url;
+          apk.hidden = false;
+          return;
+        }
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
