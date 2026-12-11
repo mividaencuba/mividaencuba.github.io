@@ -3,44 +3,166 @@
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Mi Vida en Cuba</title>
-<meta name='description' content='Mi Vida en Cuba es un juego de simulación de vida solo para mayores de 18 años. Juega en el navegador o descarga la app para Android.'>
+<title>Mi Vida en Cuba · Simulador de vida para Android, iPhone y navegador</title>
+<meta name='description' content='Mi Vida en Cuba es un juego de simulación de vida solo para mayores de 18 años. Crea tu personaje, trabaja, ten casa y negocios, haz amigos y forma una familia. Juega en el navegador, en Android o en iPhone.'>
+<meta name='theme-color' content='#0A1429'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content='Mi Vida en Cuba'>
+<meta property='og:description' content='Simulador de vida con una ciudad viva. Para Android, iPhone y navegador. Solo mayores de 18 años.'>
 <link rel='icon' type='image/png' href='juego/favicon.png'>
+<link rel='apple-touch-icon' href='img/icono.png'>
 <link rel='stylesheet' href='style.css'>
 </head>
 <body>
-<nav><a href='index.html'>Mi Vida en Cuba</a><a href='privacy.html'>Política de privacidad</a><a href='terms.html'>Condiciones del servicio</a></nav>
-<main>
+<nav><a href='index.html'>Mi Vida en Cuba</a><a href='#instalar'>Instalar</a><a href='privacy.html'>Política de privacidad</a><a href='terms.html'>Condiciones del servicio</a></nav>
+<main class='home'>
+
+<header class='hero'>
+<div class='in'>
+<img class='logo' src='img/icono.png' alt='Icono de Mi Vida en Cuba' width='104' height='104'>
 <h1>Mi Vida en Cuba</h1>
-<p class='mut'>Juego de simulación de vida · Solo para mayores de 18 años</p>
-<p>Crea tu personaje, vive en una ciudad, trabaja, estudia, compra en tiendas, ten casa y negocios, haz amigos, chatea con otros jugadores y forma una familia.</p>
+<p class='sub'>Crea tu personaje, vive en una ciudad llena de vida y construye tu propia historia.</p>
 <div class='actions'>
-<a class='btn' href='juego/'>Jugar en el navegador</a>
-<a class='btn alt' id='apk' href='https://github.com/mividaencuba/mividaencuba.github.io/releases/latest' hidden>Descargar para Android (APK)</a>
+<a class='btn' href='juego/'>🎮 Jugar ahora</a>
+<a class='btn alt apk' data-apk href='#instalar' hidden>🤖 Descargar para Android (APK)</a>
+<a class='btn alt' href='#instalar'>📲 Cómo instalarlo</a>
 </div>
-<p class='mut'>Entra con Google o con tu correo. Tu progreso se guarda en tu cuenta. Una cuenta se juega en un dispositivo a la vez.</p>
-<h2>Instalarlo como app</h2>
-<p id='install'>Abre el juego en el navegador y elige «Instalar app» o «Añadir a la pantalla de inicio» en el menú.</p>
-<h2>Solo para mayores de edad</h2>
-<p>El juego es solo para personas de 18 años o más. El dinero del juego es ficticio: no tiene valor real y no se puede cambiar por dinero.</p>
-<h2>Documentos</h2>
-<ul>
-<li><a href='privacy.html'>Política de privacidad</a></li>
-<li><a href='terms.html'>Condiciones del servicio</a></li>
-</ul>
-<h2>Contacto</h2>
-<p>Para dudas, reportes o pedir que borremos tu cuenta, escribe a <a href='mailto:jilbertico9@gmail.com'>jilbertico9@gmail.com</a>.</p>
+<span class='soft'>Entra con Google o con tu correo. Tu progreso se guarda en tu cuenta.</span>
+<div class='chips'>
+<span class='chip'>🌐 Navegador</span>
+<span class='chip'>🤖 Android</span>
+<span class='chip'>🍎 iPhone y iPad</span>
+<span class='chip'>🔞 Solo mayores de 18</span>
+<span class='chip'>🪙 Dinero ficticio</span>
+</div>
+</div>
+</header>
+
+<section class='sec' id='juego'>
+<div class='wrap'>
+<h2>Una vida entera por vivir</h2>
+<p class='lead'>Trabaja, estudia, compra, viaja, haz amigos y arma tu familia. Esto es lo que te espera dentro del juego.</p>
+<div class='grid'>
+<div class='card'><span class='ico'>🏙️</span><h3>Una ciudad viva</h3><p>Un mapa con gente, carros y árboles. Ves pasar el día y la noche, la lluvia y hasta los apagones.</p></div>
+<div class='card'><span class='ico'>🧍</span><h3>Tu personaje</h3><p>Crea tu personaje, dale su aspecto y vístelo a tu manera.</p></div>
+<div class='card'><span class='ico'>💼</span><h3>Trabaja y estudia</h3><p>Busca trabajo, estudia y haz crecer tu dinero ficticio.</p></div>
+<div class='card'><span class='ico'>🏠</span><h3>Tu casa</h3><p>Ten tu propia casa y hazla tuya.</p></div>
+<div class='card'><span class='ico'>🏪</span><h3>Negocios y tiendas</h3><p>Compra en las tiendas de la ciudad y monta tus propios negocios.</p></div>
+<div class='card'><span class='ico'>👨‍👩‍👧</span><h3>Familia</h3><p>Forma una familia y comparte tu vida con ella.</p></div>
+<div class='card'><span class='ico'>💬</span><h3>Amigos y chat</h3><p>Haz amistades, escribe mensajes privados y chatea con los jugadores de tu provincia.</p></div>
+<div class='card'><span class='ico'>📱</span><h3>Tu teléfono en el juego</h3><p>Un teléfono dentro del juego, con su galería de recuerdos, publicaciones, comentarios y «me gusta».</p></div>
+<div class='card'><span class='ico'>🗺️</span><h3>Viaja por Cuba</h3><p>Cambia de provincia: cada una es otra ciudad por conocer.</p></div>
+<div class='card'><span class='ico'>🎯</span><h3>Misiones, logros y racha</h3><p>Cumple misiones, gana logros y mantén tu racha de días jugando.</p></div>
+<div class='card'><span class='ico'>🏆</span><h3>Ranking</h3><p>Mira cómo te va frente a los demás jugadores.</p></div>
+<div class='card'><span class='ico'>🎰</span><h3>Casino, apuestas y deportes</h3><p>Prueba tu suerte con dinero ficticio: no vale nada real ni se puede cambiar por dinero.</p></div>
+<div class='card'><span class='ico'>🎵</span><h3>Música y noticias</h3><p>Pon música y entérate de lo que pasa en el juego.</p></div>
+</div>
+<div class='needs'>
+<span class='need' style='--c:var(--green)'>Energía</span>
+<span class='need' style='--c:var(--orange)'>Comida</span>
+<span class='need' style='--c:var(--purple)'>Ánimo</span>
+<span class='need' style='--c:var(--red)'>Salud</span>
+</div>
+<p class='lead' style='margin-top:1rem'>Cuida tus necesidades: tu personaje también se cansa, tiene hambre y necesita estar bien.</p>
+</div>
+</section>
+
+<section class='band'>
+<blockquote>Una ciudad entera en tu bolsillo. Tu historia, a tu manera.</blockquote>
+</section>
+
+<section class='sec' id='instalar'>
+<div class='wrap'>
+<h2>Instálalo en tu dispositivo</h2>
+<p class='lead'>Elige el tuyo. En todos se juega con la misma cuenta, pero una cuenta solo puede estar activa en un dispositivo a la vez.</p>
+<div class='cols'>
+
+<div class='panel' id='android'>
+<h3>🤖 Android</h3>
+<p class='mut'>Se instala como app desde Chrome.</p>
+<ol class='steps'>
+<li>Abre <strong>mividaencuba.github.io/juego</strong> en <strong>Chrome</strong>.</li>
+<li>Toca el menú <strong>⋮</strong>, arriba a la derecha.</li>
+<li>Elige <strong>«Instalar app»</strong> (o «Añadir a la pantalla de inicio») y confirma. El icono queda en tu pantalla de inicio.</li>
+</ol>
+<a class='btn' href='juego/'>Abrir el juego</a>
+<div class='apk' hidden>
+<p class='note'>También hay un APK para instalar a mano: descárgalo, ábrelo y, si Android te pide permiso para instalar apps de esta fuente, acéptalo.</p>
+<a class='btn alt' data-apk href='#instalar'>Descargar APK</a>
+</div>
+</div>
+
+<div class='panel' id='ios'>
+<h3>🍎 iPhone y iPad</h3>
+<p class='mut'>Se instala desde Safari y se usa como una app.</p>
+<ol class='steps'>
+<li>Abre <strong>mividaencuba.github.io/juego</strong> en <strong>Safari</strong>.</li>
+<li>Toca el botón <strong>Compartir</strong>: el cuadrado con una flecha hacia arriba.</li>
+<li>Baja en el menú y toca <strong>«Añadir a pantalla de inicio»</strong>.</li>
+<li>Toca <strong>Añadir</strong>. Listo: el icono queda en tu pantalla de inicio.</li>
+</ol>
+<a class='btn' href='juego/'>Abrir el juego</a>
+<p class='note'>En iPhone no hay APK. La versión web no envía notificaciones.</p>
+</div>
+
+<div class='panel' id='pc'>
+<h3>💻 Computadora</h3>
+<p class='mut'>Sin instalar nada.</p>
+<ol class='steps'>
+<li>Pulsa <strong>Jugar ahora</strong>.</li>
+<li>Entra con Google o con tu correo.</li>
+<li>Si usas Chrome o Edge, puedes tocar el icono de instalar en la barra de direcciones para tenerlo como app.</li>
+</ol>
+<a class='btn' href='juego/'>Jugar ahora</a>
+<p class='note'>En pantallas anchas el juego se ve en una columna con forma de teléfono.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class='sec alt-bg'>
+<div class='wrap'>
+<h2>Preguntas frecuentes</h2>
+<p class='lead'>Lo que más suelen preguntar.</p>
+<div class='faq'>
+<details><summary>¿Necesito una cuenta?</summary><p>Sí. Entras con tu cuenta de Google o con tu correo y una contraseña. Tu progreso se guarda en esa cuenta.</p></details>
+<details><summary>¿Puedo jugar en dos dispositivos a la vez?</summary><p>No. Una cuenta se juega en un dispositivo a la vez. Puedes cambiar de dispositivo cuando quieras y seguir donde lo dejaste.</p></details>
+<details><summary>¿El dinero del juego es real?</summary><p>No. Todo el dinero, las casas y los negocios del juego son ficticios: no tienen valor real y no se pueden cambiar por dinero.</p></details>
+<details><summary>¿Puede jugar un menor de edad?</summary><p>No. El juego es solo para personas de 18 años o más.</p></details>
+<details><summary>¿Cómo borro mi cuenta?</summary><p>Desde la app, con la opción «Borrar tu cuenta». Si no puedes entrar, escríbenos al correo de contacto y la borramos.</p></details>
+<details><summary>¿Se actualiza solo?</summary><p>La versión web siempre muestra la última versión publicada. La app de Android puede avisarte cuando hay una versión nueva.</p></details>
+</div>
+</div>
+</section>
+
+<section class='final'>
+<h2>¿Listo para vivir tu vida en Cuba?</h2>
+<p class='lead'>Crea tu personaje y sal a la calle.</p>
+<div class='actions'>
+<a class='btn' href='juego/'>🎮 Jugar ahora</a>
+<a class='btn alt' href='#instalar'>📲 Instalarlo</a>
+</div>
+</section>
+
 </main>
+<footer>
+<p><a href='privacy.html'>Política de privacidad</a> · <a href='terms.html'>Condiciones del servicio</a></p>
+<p>Contacto: <a href='mailto:jilbertico9@gmail.com'>jilbertico9@gmail.com</a></p>
+<p>Mi Vida en Cuba · Solo para mayores de 18 años · El dinero del juego es ficticio.</p>
+</footer>
 <script>
 (function () {
-  var apk = document.getElementById('apk');
-  var tip = document.getElementById('install');
   var ua = navigator.userAgent || '';
-  if (/iPhone|iPad|iPod/i.test(ua)) {
-    tip.textContent = 'En iPhone o iPad: abre el juego en Safari, toca Compartir y elige «Añadir a pantalla de inicio».';
-  } else if (/Android/i.test(ua)) {
-    tip.textContent = 'En Android: abre el juego en Chrome, toca el menú ⋮ y elige «Instalar app». También puedes descargar el APK con el botón de arriba.';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var mine = document.getElementById(ios ? 'ios' : (android ? 'android' : 'pc'));
+  if (mine && mine.parentNode) {
+    mine.className += ' tu';
+    mine.parentNode.insertBefore(mine, mine.parentNode.firstChild);
   }
+  var shown = document.querySelectorAll('.apk');
+  var links = document.querySelectorAll('[data-apk]');
   fetch('https://api.github.com/repos/mividaencuba/mividaencuba.github.io/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
@@ -48,8 +170,8 @@
       for (var i = 0; i < rel.assets.length; i++) {
         var name = rel.assets[i].name || '';
         if (name.slice(-4).toLowerCase() === '.apk') {
-          apk.href = rel.assets[i].browser_download_url;
-          apk.hidden = false;
+          for (var j = 0; j < links.length; j++) links[j].href = rel.assets[i].browser_download_url;
+          for (var k = 0; k < shown.length; k++) shown[k].hidden = false;
           return;
         }
       }
