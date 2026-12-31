@@ -20,6 +20,57 @@
   </style>
 </head>
 <body>
+  <script>
+    // iPhone con iOS 16: Safari no da 3D (WebGL2) en un lienzo OffscreenCanvas,
+    // que es donde dibuja la ciudad 3D, pero sí en uno normal. Solo en esos
+    // teléfonos se cambia uno por otro; en los demás no se toca nada.
+    (function () {
+      var Original = window.OffscreenCanvas;
+      if (!Original) return;
+
+      function tiene3d(lienzo) {
+        var gl = lienzo.getContext('webgl2');
+        if (!gl) return false;
+        var soltar = gl.getExtension('WEBGL_lose_context');
+        if (soltar) soltar.loseContext();
+        return true;
+      }
+
+      try {
+        if (tiene3d(new Original(1, 1))) return;
+        if (!tiene3d(document.createElement('canvas'))) return;
+      } catch (e) {
+        return;
+      }
+
+      window.OffscreenCanvas = function (ancho, alto) {
+        var lienzo = document.createElement('canvas');
+        lienzo.width = ancho;
+        lienzo.height = alto;
+        var copia = null;
+        var pincel = null;
+        // Lo que tiene el lienzo oculto y el normal no.
+        lienzo.transferToImageBitmap = function () {
+          if (!copia) {
+            copia = new Original(lienzo.width, lienzo.height);
+            pincel = copia.getContext('2d');
+          }
+          if (copia.width !== lienzo.width) copia.width = lienzo.width;
+          if (copia.height !== lienzo.height) copia.height = lienzo.height;
+          pincel.drawImage(lienzo, 0, 0);
+          return copia.transferToImageBitmap();
+        };
+        lienzo.convertToBlob = function (opciones) {
+          return new Promise(function (listo) {
+            lienzo.toBlob(listo, opciones && opciones.type, opciones && opciones.quality);
+          });
+        };
+        return lienzo;
+      };
+      // Los lienzos ocultos de verdad se siguen reconociendo como tales.
+      window.OffscreenCanvas.prototype = Original.prototype;
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
